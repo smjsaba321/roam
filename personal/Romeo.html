@@ -23,17 +23,6 @@
         .input-group label { display:block; font-size:0.875rem; font-weight:600; margin-bottom:8px; color:#4b5563; }
         .input-group input { width:100%; padding:12px 16px; border:1px solid #d1d5db; border-radius:8px; font-size:1rem; outline:none; transition:border-color .2s; }
         .input-group input:focus { border-color:#1f2937; }
-        .share-place-section { margin-top:28px; padding-top:20px; border-top:1px solid #e5e7eb; }
-        .share-place-section h3 { margin-bottom:8px; font-size:1.1rem; }
-        .share-place-note { margin-bottom:16px; color:#6b7280; font-size:0.8rem; line-height:1.4; }
-        .share-place-form { display:grid; gap:12px; }
-        .share-place-form label { display:block; margin-bottom:6px; color:#4b5563; font-size:0.875rem; font-weight:600; }
-        .share-place-form input, .share-place-form select, .share-place-form textarea { width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px; background:#fff; color:#1f2937; font:inherit; font-size:0.95rem; }
-        .share-place-form textarea { min-height:76px; resize:vertical; }
-        .share-place-list { display:grid; gap:8px; margin-top:16px; list-style:none; }
-        .share-place-list li { padding:10px 12px; border-bottom:1px solid #e5e7eb; font-size:0.85rem; }
-        .share-place-list strong, .share-place-list span { display:block; }
-        .share-place-list span { margin-top:3px; color:#6b7280; }
         /* VIBE GRID BUTTONS */
         fieldset.vibe-grid { border:none; margin-bottom:24px; }
         fieldset.vibe-grid legend { font-size:0.875rem; font-weight:600; margin-bottom:12px; color:#4b5563; }
@@ -173,46 +162,6 @@
                     <button type="submit" class="submit-btn" id="discoverBtn">GO!</button>
                 </form>
 
-                <section class="share-place-section" aria-labelledby="share-place-heading">
-                    <h3 id="share-place-heading">Suggest a place</h3>
-                    <p class="share-place-note">Submissions are saved in this browser only for now. A shared service is needed for other users to see them.</p>
-                    <form id="share-place-form" class="share-place-form">
-                        <div>
-                            <label for="share-place-name">Place name</label>
-                            <input id="share-place-name" name="title" required />
-                        </div>
-                        <div>
-                            <label for="share-place-category">Category</label>
-                            <select id="share-place-category" name="vibe" required>
-                                <option value="" selected disabled>Choose a category</option>
-                                <option value="quiet">Quiet Refuge</option>
-                                <option value="coffee">Coffee & Chill</option>
-                                <option value="history">Weird History</option>
-                                <option value="photos">Street Art</option>
-                                <option value="people">People Watching</option>
-                                <option value="urban">Swimming Spots</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="share-place-city">City</label>
-                            <input id="share-place-city" name="city" required />
-                        </div>
-                        <div>
-                            <label for="share-place-address">Address or area</label>
-                            <input id="share-place-address" name="coords" required />
-                        </div>
-                        <div>
-                            <label for="share-place-description">Description</label>
-                            <textarea id="share-place-description" name="description" required></textarea>
-                        </div>
-                        <div>
-                            <label for="share-place-photo">Photo URL (optional)</label>
-                            <input id="share-place-photo" name="media" type="url" />
-                        </div>
-                        <button type="submit" class="submit-btn">Add place</button>
-                    </form>
-                    <ul id="share-place-list" class="share-place-list" aria-live="polite"></ul>
-                </section>
 
             </section>
 
@@ -281,8 +230,6 @@
     <script>
         (function () {
             const QUIET_LOCATIONS_KEY = 'hiddenpaths_quiet_locations';
-            const COMMUNITY_LOCATIONS_KEY = 'hiddenpaths_community_locations';
-            const COMMUNITY_CATEGORIES = new Set(['quiet', 'coffee', 'history', 'photos', 'people', 'urban']);
             const KAWAKAWA_BAY_IMAGE = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Kawakawa_Bay.jpg/960px-Kawakawa_Bay.jpg';
             const KAWAKAWA_BAY_FILE_PAGE = 'https://commons.wikimedia.org/wiki/File:Kawakawa_Bay.jpg';
             const OPEN_BOOK_IMAGE = 'https://images.squarespace-cdn.com/content/v1/582ab67cc534a59cbf717ab6/1602111236045-CA5Y5EB3XY8Z5B2WOZX4/The+Open+Book+street+front?format=1000w';
@@ -298,18 +245,6 @@
                 return '';
             }
 
-            function loadCommunityLocations() {
-                try {
-                    const locations = JSON.parse(localStorage.getItem(COMMUNITY_LOCATIONS_KEY) || '[]');
-                    return Array.isArray(locations)
-                        ? locations.filter(location => location && COMMUNITY_CATEGORIES.has(location.vibe) && typeof location.title === 'string' && typeof location.city === 'string' && typeof location.coords === 'string' && typeof location.description === 'string')
-                        : [];
-                } catch (e) {
-                    return [];
-                }
-            }
-
-            const communityLocations = loadCommunityLocations();
 
             function loadQuietLocations() {
                 try {
@@ -635,28 +570,49 @@
                         city: "Rotorua",
                         description: "Natural thermally heated freshwater waterfall and stream swimming spot nestled in lush native bush.",
                         coords: "Old Taupo Road, Rotorua, New Zealand",
-                        media: null
+                        media: "https://live.staticflickr.com/3857/15149565547_ae8b4592cc_b.jpg",
+                        mediaAlt: "Kerosene Creek, Rotorua, New Zealand",
+                        mediaCredit: "Robert Montgomery / Flickr",
+                        mediaSource: "https://www.flickr.com/photos/54327644@N04/15149565547",
+                        mediaLicense: "CC BY 2.0",
+                        mediaLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
                     },
                     {
                         title: "Lake Tarawera Hot Water Beach",
                         city: "Rotorua",
                         description: "Remote geothermal sandy bay where natural steaming spring water seeps directly into the cool lake.",
                         coords: "Te Rata Bay, Lake Tarawera, Rotorua, New Zealand",
-                        media: null
+                        media: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Lake_Tarawera_Hot_Water_Beach_%2833390859072%29.jpg/960px-Lake_Tarawera_Hot_Water_Beach_%2833390859072%29.jpg",
+                        mediaAlt: "Panoramic view of Lake Tarawera Hot Water Beach, Rotorua",
+                        mediaCredit: "Simeon W / Wikimedia Commons",
+                        mediaSource: "https://commons.wikimedia.org/wiki/File:Lake_Tarawera_Hot_Water_Beach_(33390859072).jpg",
+                        mediaLicense: "CC BY 2.0",
+                        mediaLicenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+                        mediaFit: "contain"
                     },
                     {
                         title: "Oriental Bay Beach",
                         city: "Wellington",
                         description: "Golden sand inner-harbour beach with swim pontoons and panoramic views of the Wellington skyline.",
                         coords: "Oriental Parade, Oriental Bay, Wellington, New Zealand",
-                        media: null
+                        media: "https://upload.wikimedia.org/wikipedia/commons/b/b5/N2_Oriental_Bay.jpg",
+                        mediaAlt: "Color view of Oriental Bay beach and waterfront, photographed in 2005",
+                        mediaCredit: "Brett Taylor / Wikimedia Commons",
+                        mediaSource: "https://commons.wikimedia.org/wiki/File:N2_Oriental_Bay.jpg",
+                        mediaLicense: "CC BY 2.0",
+                        mediaLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
                     },
                     {
                         title: "Scorching Bay",
                         city: "Wellington",
                         description: "Sheltered turquoise swimming bay on the Miramar Peninsula with grassy picnic areas and calm waters.",
                         coords: "Karaka Bay Road, Scorching Bay, Wellington, New Zealand",
-                        media: null
+                        media: "https://live.staticflickr.com/4032/4233412892_faf5152c42_b.jpg",
+                        mediaAlt: "Scorching Bay beach, Wellington, on a summer day in 2010",
+                        mediaCredit: "In Memoriam: PhillipC / Flickr",
+                        mediaSource: "https://www.flickr.com/photos/42033648@N00/4233412892",
+                        mediaLicense: "CC BY 2.0",
+                        mediaLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
                     },
                     {
                         title: "Queenstown Bay Beach",
@@ -814,14 +770,9 @@
                 })));
             });
 
-            communityLocations.forEach(location => {
-                SPOTS[location.vibe].push(location);
-            });
 
             // Elements
             const form = document.getElementById('vibe-form');
-            const sharePlaceForm = document.getElementById('share-place-form');
-            const sharePlaceList = document.getElementById('share-place-list');
             const homeLink = document.getElementById('homeLink');
             const neighborhoodInput = document.getElementById('neighborhood-input');
             const resultSection = document.getElementById('result-section');
@@ -869,57 +820,6 @@
                 setTimeout(() => { toast.style.display = 'none'; }, ms);
             }
 
-            function renderCommunityLocations() {
-                sharePlaceList.replaceChildren();
-                communityLocations.forEach(location => {
-                    const item = document.createElement('li');
-                    const title = document.createElement('strong');
-                    title.textContent = location.title;
-                    const details = document.createElement('span');
-                    details.textContent = `${location.city} · ${location.vibeLabel}`;
-                    item.append(title, details);
-                    sharePlaceList.appendChild(item);
-                });
-            }
-
-            function persistCommunityLocation(location) {
-                const updatedLocations = [...communityLocations, location];
-                try {
-                    localStorage.setItem(COMMUNITY_LOCATIONS_KEY, JSON.stringify(updatedLocations));
-                } catch (e) {
-                    return false;
-                }
-
-                communityLocations.push(location);
-                SPOTS[location.vibe].push(location);
-                return true;
-            }
-
-            renderCommunityLocations();
-
-            sharePlaceForm.addEventListener('submit', event => {
-                event.preventDefault();
-                const vibe = document.getElementById('share-place-category').value;
-                const location = {
-                    title: document.getElementById('share-place-name').value.trim(),
-                    vibe,
-                    vibeLabel: document.querySelector(`#share-place-category option[value="${vibe}"]`).textContent,
-                    city: document.getElementById('share-place-city').value.trim(),
-                    coords: document.getElementById('share-place-address').value.trim(),
-                    description: document.getElementById('share-place-description').value.trim(),
-                    media: document.getElementById('share-place-photo').value.trim() || null
-                };
-
-                if (!location.title || !location.city || !location.coords || !location.description) return;
-                if (!persistCommunityLocation(location)) {
-                    showToast('Unable to save this place in this browser');
-                    return;
-                }
-
-                sharePlaceForm.reset();
-                renderCommunityLocations();
-                showToast('Place added on this device');
-            });
 
             function persistQuietLocations() {
                 try {
@@ -1117,6 +1017,7 @@
                 const image = document.createElement('img');
                 image.src = imageUrl;
                 image.alt = spot.mediaAlt || (isKawakawaBay ? 'Kawakawa Bay in Auckland, New Zealand' : spot.title);
+                if (spot.mediaFit === 'contain') image.style.objectFit = 'contain';
                 image.addEventListener('error', () => {
                     spotMedia.textContent = 'Media placeholder';
                 }, { once: true });
@@ -1176,6 +1077,7 @@
                         const image = document.createElement('img');
                         image.src = spot.media;
                         image.alt = spot.mediaAlt || spot.title;
+                        if (spot.mediaFit === 'contain') image.style.objectFit = 'contain';
                         image.addEventListener('error', () => {
                             media.classList.add('spot-result-placeholder');
                             media.textContent = 'Media placeholder';
